@@ -2,6 +2,13 @@
 
 Bumped version for dev.
 
+ENHANCEMENTS:
+
+* `resource/acme_certificate`: Added the `recursive_nameservers_propagation`
+  option, which allows one to require propagation of the challenge to the 
+  selected `recursive_nameservers` before attempting to complete the DNS
+  challenge.
+
 ## 2.48.3 (July 10, 2026)
 
 This update contains fixes for several security advisories associated with

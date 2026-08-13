@@ -293,6 +293,11 @@ func resourceACMECertificateV5() *schema.Resource {
 				Optional: true,
 				Default:  false,
 			},
+			"recursive_nameservers_propagation": {
+				Type:     schema.TypeBool,
+				Optional: true,
+				Default:  false,
+			},
 			"propagation_wait": {
 				Type:          schema.TypeInt,
 				Optional:      true,

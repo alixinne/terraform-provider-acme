@@ -132,6 +132,9 @@ case with the `classic` Let's Encrypt profile, the first domain defined in
 * `disable_complete_propagation` (Optional) - Disable the requirement for full
   propagation of the TXT challenge records before proceeding with validation.
   Defaults to `false`.
+* `recursive_nameservers_propagation` (Optional) - Enable the requirement for
+  full propagation of the TXT challenge records to the recursive nameservers
+  before proceeding with validation. Defaults to `false`.
 
 -> See [About DNS propagation checks](#about-dns-propagation-checks) for details
 on the `recursive_nameservers`, `disable_complete_propagation`, and
@@ -423,6 +426,27 @@ such as in the aforementioned air-gapped scenario where the system running
 Terraform has no outbound DNS access, or for testing purposes. If you encounter
 problems using this setting, consider removing it and moving your Terraform
 operations to a system that can access your domain's authoritative DNS servers.
+
+In some scenarios, you can enforce the propagation of the TXT record to the
+recursive nameservers (either system resolvers, or specified with
+`recursive_nameservers`) by setting `recursive_nameservers_propagation` to
+`true`. This may be an alternative to completely disabling propagation checks.
+
+```hcl
+resource "acme_certificate" "certificate" {
+  #...
+
+  recursive_nameservers = ["8.8.8.8:53"]
+  # Will wait for the TXT record to be visible on 8.8.8.8:53
+  recursive_nameservers_propagation = true
+
+  dns_challenge {
+    provider = "route53"
+  }
+
+  #...
+}
+```
 
 If you cannot perform propagation checks at all, set `propagation_wait` to a
 fixed delay (in seconds). This skips all propagation checks and waits the
